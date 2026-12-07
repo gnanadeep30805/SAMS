@@ -1,0 +1,52 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java and Maven
+target/
+*.class
+*.jar
+*.war
+
+# Node.js
+node_modules/
+dist/
+build/
+coverage/
+.npm/
+
+# React Native
+.expo/
+.android/
+.gradle/
+android/.gradle/
+android/app/build/
+ios/Pods/
+
+# IDE configurations
+.idea/
+*.iml
+
+# Logs
+*.log
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Cryptographic private keys
+*.pem
+*.key
+*.p12
+*.jks
+
+# Temporary files
+*.tmp
+*.bak
