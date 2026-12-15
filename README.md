@@ -11,7 +11,7 @@ A smart attendance management platform designed for educational institutions usi
 [![Java](https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Redis](https://img.shields.io/badge/Redis-7-DC382D?style=for-the-badge&logo=redis&logoColor=white)](https://redis.io/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
@@ -301,8 +301,8 @@ flowchart TD
 
 | Technology | Purpose |
 |---|---|
-| React Native | Cross-platform mobile development |
-| TypeScript | Application development |
+| Flutter | Cross-platform mobile development |
+| Dart | Application development |
 | Native Biometric APIs | Device biometric authentication |
 | Android Keystore | Device-backed cryptographic keys |
 | iOS Keychain / Secure Enclave | Protected key management where supported |
@@ -1215,7 +1215,7 @@ SAMS/
 |---|---|
 | backend | Spring Boot backend |
 | frontend-web | Planned administrative web application |
-| frontend-mobile | Planned student and faculty mobile application |
+| frontend-mobile | Planned Flutter student and faculty mobile application |
 | database | Database design and supporting scripts |
 | docs | Project documentation |
 | infrastructure | Deployment and infrastructure configuration |
@@ -1243,7 +1243,8 @@ For native application development:
 - Node.js 24
 - npm
 - VS Code or IntelliJ IDEA
-- Android Studio for native Android development
+- Flutter SDK (includes Dart SDK)
+- Android Studio for Flutter and native Android development
 
 ### 1. Clone the Repository
 
@@ -1261,6 +1262,9 @@ java --version
 mvn --version
 node --version
 npm --version
+flutter --version
+dart --version
+flutter doctor
 git --version
 docker --version
 docker compose version
@@ -1504,7 +1508,7 @@ cd backend
 
 ### Web and Mobile Applications
 
-The web and mobile directories are currently reserved for future implementation. The web frontend uses JavaScript (not TypeScript); mobile TypeScript remains a proposed choice.
+The web and mobile directories are currently reserved for future implementation. The web frontend uses JavaScript (not TypeScript); the mobile application will use Flutter and Dart.
 
 Frontend installation and execution commands will be added after their respective application packages are initialized.
 
