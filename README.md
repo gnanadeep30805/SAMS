@@ -18,7 +18,6 @@ A smart attendance management platform designed for educational institutions usi
 [![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
 
-![Status](https://img.shields.io/badge/Project_Status-Under_Development-orange?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-Modular_Monolith-blue?style=flat-square)
 ![Approach](https://img.shields.io/badge/Approach-Offline_First-success?style=flat-square)
 ![Security](https://img.shields.io/badge/Security-By_Design-purple?style=flat-square)
