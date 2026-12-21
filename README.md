@@ -313,7 +313,7 @@ flowchart TD
 | Camera APIs / `mobile_scanner` | Dynamic QR scanning |
 | Network Information APIs | Connectivity detection |
 
-The facial models, liveness implementation, package versions and thresholds are candidates until prototype and compatibility testing is complete. The mobile dependencies have not yet been migrated; see [mobile setup](frontend-mobile/readme.md).
+The facial models, liveness implementation, package versions and thresholds are candidates until prototype and compatibility testing is complete. The mobile dependencies have been migrated and verified through Android APK compilation, Flutter analysis and existing tests; see [mobile setup](frontend-mobile/readme.md).
 
 ### Database and Storage
 
