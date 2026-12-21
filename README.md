@@ -6,7 +6,7 @@
 
 **Secure · Scalable · Offline-First · Privacy-Aware**
 
-A smart attendance management platform designed for educational institutions using student-specific 1:1 facial verification with liveness detection, account-based identity verification, dynamic QR codes, cryptographic verification and asynchronous data synchronization.
+A smart attendance management platform designed for educational institutions using student-specific facial verification with liveness detection, account-based identity verification, dynamic QR codes, cryptographic verification and asynchronous data synchronization.
 
 [![Java](https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
@@ -63,7 +63,7 @@ A smart attendance management platform designed for educational institutions usi
 
 SAMS (Smart Attendance Management System) is a security-oriented attendance management platform designed to modernize attendance recording, verification, monitoring and administration in educational institutions.
 
-The system combines student-specific 1:1 facial verification with liveness detection, account-based identity verification, dynamic QR codes, secure data storage and offline-first synchronization to improve attendance integrity and reduce proxy attendance.
+The system combines student-specific facial verification with liveness detection, account-based identity verification, dynamic QR codes, secure data storage and offline-first synchronization to improve attendance integrity and reduce proxy attendance.
 
 SAMS is designed to support institutions with limited classroom infrastructure and inconsistent internet connectivity without requiring dedicated biometric or IoT hardware in every classroom.
 
@@ -99,8 +99,8 @@ SAMS aims to address these challenges through a mobile-centric, secure and offli
 SAMS proposes a multi-layered attendance verification mechanism combining:
 
 1. User authentication.
-2. Student-specific 1:1 face verification against an enrolled facial embedding.
-3. On-device face capture and liveness detection.
+2. Student-specific 1:1 facial verification against registered facial embeddings.
+3. Liveness detection using the smartphone front camera.
 4. Cryptographic verification of attendance challenges and records.
 5. Time-sensitive dynamic QR codes.
 6. Attendance session validation.
@@ -113,11 +113,11 @@ The system is designed to support both online and offline attendance recording w
 
 ### Important Security Boundary
 
-SAMS uses live facial capture and 1:1 comparison against the authenticated student's registered facial embedding, rather than the phone's OS-enrolled fingerprint or face. Matching and liveness detection are probabilistic and require evaluation.
+Facial verification compares a live facial embedding against the registered student’s reference embedding. Liveness detection reduces presentation attacks but does not guarantee identity verification or resistance to all spoofing attacks.
 
 Dynamic QR codes also do not independently guarantee physical classroom presence because real-time relay attacks remain possible.
 
-SAMS permits students to sign in on any supported mobile device without permanent device registration, single-device restrictions or device approval. Face verification with liveness detection is the selected student-specific identity mechanism, independent of phone ownership. It is not a guarantee against presentation attacks or manipulated camera feeds. Classroom presence remains subject to real-time QR relay risk. Until it is implemented and evaluated, proxy prevention is an objective, not a demonstrated guarantee.
+SAMS permits students to sign in on any supported mobile device without permanent device registration, single-device restrictions or device approval. Student-specific facial verification with liveness detection is the selected identity mechanism, independent of phone ownership. Physical presence verification remains limited by QR relay risk. Until the mechanism is implemented and evaluated, proxy prevention is an objective, not a demonstrated guarantee.
 
 
 ## 🏆 Project Objectives
@@ -169,9 +169,9 @@ The following features represent the intended complete SAMS implementation.
 - Faculty-controlled attendance sessions.
 - Dynamic QR code generation.
 - Time-sensitive attendance challenges.
-- Supervised facial enrollment and student-specific 1:1 face verification with liveness detection (planned).
+- Student-specific 1:1 facial verification with liveness detection (planned).
 - Account-linked attendance requests with facial verification evidence.
-- Scan the dynamic QR within 10 seconds of successful face verification.
+- Dynamic QR scanning within 10 seconds after successful facial verification.
 - Duplicate attendance prevention.
 - Attendance session expiration.
 - Manual correction with authorization.
@@ -183,7 +183,7 @@ The following features represent the intended complete SAMS implementation.
 
 - Pre-provisioned attendance session authorization.
 - Offline QR verification.
-- Offline face verification using a securely provisioned, encrypted reference embedding and locally available models.
+- On-device facial verification and liveness detection using securely provisioned, encrypted reference embeddings.
 - Local encrypted attendance storage.
 - Cryptographic record integrity and bounded offline account authorization (planned).
 - Pending attendance submission queue.
@@ -302,18 +302,18 @@ flowchart TD
 |---|---|
 | Flutter | Cross-platform mobile development |
 | Dart | Application development |
-| `camera` | Live facial capture (planned) |
-| `google_mlkit_face_detection` | Candidate on-device face detection and landmarks; not identity recognition |
-| `flutter_litert` / LiteRT | Candidate on-device inference for face embeddings and liveness |
-| MobileFaceNet | Candidate face embedding model; model and license subject to validation |
-| Cosine similarity | Candidate 1:1 embedding comparison; threshold subject to testing |
-| Android Keystore | Protected keys for local encryption and security, not student-device binding |
-| iOS Keychain / Secure Enclave | Protected key management where supported, not student-device binding |
+| Flutter camera | Live facial capture |
+| Google ML Kit Face Detection | Candidate face detection and landmarks |
+| MobileFaceNet / LiteRT | Candidate on-device facial embedding generation and inference |
+| Face anti-spoofing model | Passive and active liveness detection (model pending evaluation) |
+| Cosine similarity | Candidate 1:1 facial embedding comparison |
+| Android Keystore | Device-backed cryptographic keys |
+| iOS Keychain / Secure Enclave | Protected key management where supported |
 | SQLite | Local structured storage |
-| Camera APIs / `mobile_scanner` | Dynamic QR scanning |
+| Camera APIs | Facial capture and QR scanning |
 | Network Information APIs | Connectivity detection |
 
-The facial models, liveness implementation, package versions and thresholds are candidates until prototype and compatibility testing is complete. The mobile dependencies have been migrated and verified through Android APK compilation, Flutter analysis and existing tests; see [mobile setup](frontend-mobile/readme.md).
+Facial recognition models, Flutter package versions, matching thresholds and liveness accuracy remain subject to prototype testing. ML Kit face detection does not perform identity recognition.
 
 ### Database and Storage
 
@@ -496,9 +496,9 @@ The Super Admin creates departments and assigns department-level roles. Each Dep
 6. Student authenticates through the mobile application.
 7. Student may sign in on any supported mobile device using account credentials.
 8. The application establishes an account session and retrieves authorized academic information.
-9. Complete supervised identity verification and live facial enrollment with liveness checks.
-10. Generate a reference embedding using the selected model; securely store it against the student ID with enrollment and model versions in PostgreSQL.
-11. Attendance requires live 1:1 face verification independent of phone ownership. Retain raw images only where required by an approved evidence and retention policy.
+9. Complete supervised identity verification and facial enrollment with liveness checks.
+10. Generate facial embeddings and store encrypted reference embeddings against the student ID in PostgreSQL.
+11. Attendance requires live 1:1 facial verification independent of phone ownership. Raw enrollment images are not retained unless explicitly required by an approved policy.
 
 ### 3. Account Sign-in and Attendance Identity
 
@@ -512,14 +512,14 @@ sequenceDiagram
     B-->>M: Account session
     Note over M,B: No permanent device registration or approval
     S->>M: Request attendance and capture live face
-    M->>M: Liveness and 1:1 facial verification
-    S->>M: Scan signed dynamic QR within 10 seconds
-    M->>B: Account session, facial verification evidence and QR challenge
+    M->>M: Liveness detection and 1:1 facial verification
+    S->>M: Scan dynamic QR within 10 seconds
+    M->>B: Facial verification evidence and QR challenge
     B->>B: Verify account, identity, eligibility and challenge
     B-->>M: Confirm, reject or require review
 ```
 
-1:1 face verification and liveness detection are selected but not yet implemented. The mobile app uses the camera rather than OS biometric APIs. Local cryptographic keys may protect cached data; they do not restrict which phone a student can use. Offline capture requires prior account authentication, valid cached authorization, a securely provisioned encrypted reference embedding and locally available models; first-time offline login is not assumed to work.
+Student-specific facial verification is selected but not yet implemented. Local cryptographic keys may protect cached data; they do not restrict which phone a student can use. Offline capture requires prior account authentication, valid cached authorization and a securely provisioned encrypted reference embedding on the phone being used; first-time offline login is not assumed to work.
 
 ### 4. Faculty Attendance Session
 
@@ -528,9 +528,9 @@ sequenceDiagram
 3. The system verifies faculty authorization.
 4. The timetable and attendance eligibility are checked.
 5. An attendance session is created.
-6. The server generates an authorized QR challenge online; offline, the faculty app uses bounded pre-provisioned signing credentials.
+6. The server generates an authorized QR challenge.
 7. A dynamic QR code is displayed.
-8. The challenge refreshes every three seconds (initial design target).
+8. The challenge refreshes periodically.
 9. Eligible students submit attendance.
 10. Faculty closes the session.
 11. Attendance totals are finalized.
@@ -558,7 +558,7 @@ flowchart TD
 
 The proposed QR refresh interval is approximately three seconds.
 
-The three-second rotation and ten-second face-verification-to-scan deadline are initial design targets; evaluate camera scanning reliability, usability, network latency and replay resistance before deployment.
+The final interval must be selected after evaluating camera scanning reliability, usability, network latency and replay resistance.
 
 ### 5. Online Student Attendance
 
@@ -571,7 +571,7 @@ sequenceDiagram
     participant D as PostgreSQL
     S->>M: Sign in on any supported phone
     S->>M: Capture live face
-    M->>M: Liveness and 1:1 facial verification
+    M->>M: Liveness detection and 1:1 facial verification
     S->>M: Scan dynamic QR within 10 seconds
     M->>B: Account session, QR and facial verification evidence
     B->>B: Verify account, identity, QR and attendance eligibility
@@ -581,7 +581,7 @@ sequenceDiagram
     B-->>M: Confirm, reject or flag for review
 ```
 
-Face verification is the selected student-specific identity mechanism. The server must validate evidence and cannot rely solely on a client-reported match or liveness score. A model, evidence protocol and thresholds remain to be evaluated. Dynamic QR is session evidence, not conclusive physical presence. The above flow is a target architecture, not an implemented verification protocol.
+Facial verification with liveness detection is the selected identity mechanism. Online verification must use server-validated evidence bound to the account and attendance request, not a client-reported success flag. Physical presence remains subject to QR relay risk. The above flow is a target architecture, not an implemented verification protocol.
 
 #### Server-Side Verification
 
@@ -590,8 +590,8 @@ The attendance engine must verify:
 - Valid user authentication.
 - Active student account.
 - Student-specific facial verification and liveness evidence independent of device ownership.
-- QR capture within ten seconds after successful face verification, subject to reliable evidence and time validation.
-- Classroom presence evidence under the anti-proxy policy; suspicious or insufficient evidence requires review.
+- QR scan within 10 seconds after successful facial verification.
+- Classroom presence evidence under the selected anti-proxy policy.
 - QR authenticity and integrity.
 - Challenge freshness.
 - Active attendance session.
@@ -609,7 +609,7 @@ Replay detection must therefore use student-specific or request-specific identif
 
 ### 6. Offline Attendance Workflow
 
-Offline attendance requires authorized session information, verification keys, a securely provisioned encrypted reference facial embedding, and locally available face-verification and liveness models before connectivity is lost.
+Offline attendance requires authorized session information, verification keys and encrypted student reference facial embeddings to be provisioned before connectivity is lost.
 
 A faculty-side offline session mechanism must use bounded, server-authorized credentials and locally available session information.
 
@@ -653,7 +653,7 @@ A local pending record may contain:
 - Attendance session identifier.
 - QR challenge payload.
 - QR signature.
-- Facial verification and liveness evidence reference, enrollment/model version and capture timing as permitted by the final evidence protocol.
+- Facial verification and liveness evidence reference, model version and enrollment version, subject to the final offline evidence protocol.
 - Local capture timestamp.
 - Key identifier.
 - Synchronization state.
@@ -766,7 +766,7 @@ SAMS adopts security-by-design principles.
 | Least Privilege | Grant only required permissions |
 | Zero Trust Principles | Explicitly verify identity and authorization |
 | Defense in Depth | Multiple independent protection layers |
-| Privacy by Design | Minimize raw facial image collection and retention; encrypt reference embeddings |
+| Privacy by Design | Minimize raw facial image collection and retention; protect facial embeddings |
 | Fail Secure | Reject unverifiable requests |
 | Secure Defaults | Restrict network and resource access |
 | Accountability | Record security-sensitive operations |
@@ -777,15 +777,12 @@ SAMS adopts security-by-design principles.
 | Algorithm | Purpose |
 |---|---|
 | Argon2id | Secure password hashing |
-| AES-256-GCM | Confidentiality and integrity of offline records and facial embedding storage |
+| AES-256-GCM | Confidentiality and integrity of offline records and facial embeddings |
 | ECDSA P-256 | QR signing and authorized faculty or gate credential verification where applicable |
-| SHA-256 | Standard ECDSA P-256 / ES256 signing and related protocol hashing |
-| SHA3-512 | Proposed general-purpose attendance record hashing against trusted values |
-| HMAC-SHA-512 | Proposed tamper-evident audit log chaining |
+| SHA-256 | Hashing and integrity verification against trusted values |
+| HMAC-SHA-256 | Tamper-evident audit log chaining |
 | CSPRNG | Secure nonce, session ID and challenge generation |
-| TLS 1.3 | Protection of data in transit; negotiated protocol configuration |
-| ECDHE | Ephemeral TLS key agreement |
-| HKDF-SHA-384 | TLS key derivation when TLS_AES_256_GCM_SHA384 is negotiated |
+| TLS | Protection of data in transit |
 
 ### Cryptographic Requirements
 
@@ -826,9 +823,9 @@ QR payloads must not contain passwords, private keys or unnecessary student info
 |---|---|---|
 | QR sharing | Short-lived signed challenges | Real-time relay remains possible |
 | Replay attack | Unique event IDs, freshness and server validation | Offline freshness uncertainty |
-| Shared student credentials | Student-specific 1:1 face verification and liveness | False matches and spoofing remain possible |
-| Facial presentation attacks and camera manipulation | Liveness checks, verified enrollment and evidence integrity | Advanced spoofing and injection attacks |
-| Facial embedding compromise | Encryption, access control, expiration of local reference caches and retention policy | Biometric data exposure if keys or endpoints are compromised |
+| Shared student credentials | 1:1 facial verification with liveness detection | False matches, spoofing and QR relay remain possible |
+| Facial spoofing | Passive and randomized active liveness checks | Advanced presentation and injection attacks |
+| Facial embedding compromise | Encryption, restricted access and retention controls | Biometric data exposure if keys or endpoints are compromised |
 | Password compromise | Argon2id and rate limiting | Credential theft |
 | SQL injection | Parameterized queries and ORM | Unsafe custom queries |
 | Broken access control | Resource-level authorization | Implementation errors |
@@ -854,7 +851,7 @@ flowchart LR
 Proposed calculation:
 
 ```text
-Current MAC = HMAC-SHA-512(
+Current MAC = HMAC-SHA-256(
     secret_key,
     previous_mac || canonical_audit_event
 )
@@ -866,9 +863,10 @@ Protection against truncation and complete chain reconstruction requires separat
 
 ### Privacy Requirements
 
-- Use supervised facial enrollment and authorized live face capture only for student verification.
-- Encrypt facial embeddings on the server and in offline caches; use TLS in transit. Avoid retaining raw images unless required by an approved evidence policy.
-- Define access, authorization, retention, deletion and alternative attendance procedures. Never log facial images or embeddings.
+- Capture facial images only as required for enrollment and verification; avoid retaining raw images unless justified by approved policy.
+- Encrypt facial embeddings at rest and in offline caches; protect data in transit using TLS.
+- Restrict biometric access, define consent or other applicable lawful basis, retention, deletion and re-enrollment policies.
+- Never log facial images or embeddings.
 - Collect only required student and session information.
 - Restrict access to attendance history.
 - Define institutional data retention policies.
@@ -1061,7 +1059,7 @@ module/
 | Configuration | Application component configuration |
 | Exception Handler | Consistent error responses |
 
----
+
 
 ## 🔌 API Specification
 
@@ -1126,10 +1124,10 @@ Planned API Prefix: /api/v1
 | Method | Endpoint | Purpose |
 |---|---|---|
 | POST | /api/v1/identity/face/enroll | Authorized facial enrollment |
-| POST | /api/v1/identity/face/verify | Online 1:1 facial verification |
-| GET | /api/v1/identity/face/reference | Provision an encrypted offline reference for the authenticated student |
+| POST | /api/v1/identity/face/verify | Online facial verification |
+| GET | /api/v1/identity/face/reference | Secure provisioning of the authenticated student’s offline reference |
 
-Endpoint names, evidence formats and implementation are proposed. No student device registration or approval API is required.
+Endpoint names and evidence contracts are proposed. No student device registration or approval API is required.
 
 ### Planned Attendance APIs
 
@@ -1197,7 +1195,6 @@ Endpoint names, evidence formats and implementation are proposed. No student dev
 
 The business endpoints and response contracts above are proposed and are not yet implemented.
 
----
 
 ## 📁 Repository Structure
 
@@ -1250,7 +1247,7 @@ SAMS/
 | tests | System-level testing |
 | .github/workflows | Planned CI/CD workflows |
 
----
+
 
 ## 🚀 Getting Started
 
@@ -1535,11 +1532,10 @@ cd backend
 
 ### Web and Mobile Applications
 
-The React web and Flutter mobile projects have been initialized. The web frontend uses JavaScript (not TypeScript); the mobile application uses Flutter and Dart. Functional modules are still under development.
+The web and mobile directories are currently reserved for future implementation. The web frontend uses JavaScript (not TypeScript); the mobile application will use Flutter and Dart.
 
-See [mobile setup and facial verification migration](frontend-mobile/readme.md) for the mobile dependency changes and validation steps.
+Frontend installation and execution commands will be added after their respective application packages are initialized.
 
----
 
 ## 🧪 Testing Strategy
 
@@ -1549,7 +1545,7 @@ See [mobile setup and facial verification migration](frontend-mobile/readme.md) 
 - Password verification.
 - QR signature verification.
 - Account session and attendance identity verification policies.
-- Face embedding similarity, liveness decision, and 10-second scan deadline.
+- Facial embedding comparison, liveness decision and verification timeout policies.
 - Attendance calculations.
 - Synchronization state transitions.
 
@@ -1568,7 +1564,7 @@ See [mobile setup and facial verification migration](frontend-mobile/readme.md) 
 
 - Student registration.
 - Sign-in on different supported phones.
-- Supervised facial enrollment and live 1:1 verification on different phones.
+- Supervised facial enrollment and live facial verification on different phones.
 - Faculty session creation.
 - Online attendance submission.
 - Offline attendance capture.
@@ -1584,8 +1580,8 @@ See [mobile setup and facial verification migration](frontend-mobile/readme.md) 
 - QR replay.
 - Real-time QR relay.
 - Shared credentials and facial impersonation.
-- Printed-photo, screen replay, recorded-video and camera injection attacks.
-- Unauthorized enrollment, embedding access and offline verification bypass.
+- Printed photo, screen replay, recorded video and camera injection attacks.
+- Unauthorized facial enrollment, embedding access and offline verification bypass.
 - Duplicate submissions.
 - Offline record modification.
 - Unauthorized attendance correction.
@@ -1616,7 +1612,6 @@ Linux:
 ./mvnw test
 ```
 
----
 
 ## 📊 Performance Evaluation
 
@@ -1626,10 +1621,10 @@ SAMS will be evaluated using controlled experiments.
 |---|---|
 | Attendance processing time | Time from submission to confirmation |
 | QR scanning time | Time required to scan a challenge |
-| Facial verification latency | Face capture, liveness and matching time |
+| Facial verification time | Face capture, liveness and embedding comparison latency |
 | False acceptance rate (FAR) | Proportion of impostor attempts incorrectly accepted |
 | False rejection rate (FRR) | Proportion of genuine attempts incorrectly rejected |
-| Liveness performance | Attack and genuine presentation classification error rates |
+| Liveness performance | Presentation attack and genuine-user classification error rates |
 | Signature verification time | Cryptographic verification latency |
 | API response time | p50, p95 and p99 latency |
 | Throughput | Requests processed per second |
@@ -1656,7 +1651,6 @@ Measured results will be documented after implementation.
 
 No performance benchmarks are claimed before experimental validation.
 
----
 
 ## ☁ Deployment Strategy
 
@@ -1711,7 +1705,6 @@ Docker Compose is currently used for local development.
 
 Kubernetes is an optional future deployment approach, subject to actual scalability and operational requirements.
 
----
 
 ## 🛠 Troubleshooting
 
