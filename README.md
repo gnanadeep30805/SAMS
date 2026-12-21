@@ -304,7 +304,7 @@ flowchart TD
 | Dart | Application development |
 | `camera` | Live facial capture (planned) |
 | `google_mlkit_face_detection` | Candidate on-device face detection and landmarks; not identity recognition |
-| `tflite_flutter` / LiteRT | Candidate on-device inference for face embeddings and liveness |
+| `flutter_litert` / LiteRT | Candidate on-device inference for face embeddings and liveness |
 | MobileFaceNet | Candidate face embedding model; model and license subject to validation |
 | Cosine similarity | Candidate 1:1 embedding comparison; threshold subject to testing |
 | Android Keystore | Protected keys for local encryption and security, not student-device binding |

@@ -20,7 +20,7 @@ From `frontend-mobile`:
 
 ```powershell
 flutter pub remove local_auth
-flutter pub add camera google_mlkit_face_detection tflite_flutter
+flutter pub add camera google_mlkit_face_detection flutter_litert
 flutter pub get
 flutter analyze
 flutter test
@@ -46,4 +46,4 @@ The model selection, dependencies, matching accuracy, liveness resistance and of
 
 - https://pub.dev/packages/camera
 - https://pub.dev/packages/google_mlkit_face_detection
-- https://pub.dev/packages/tflite_flutter
+- https://pub.dev/packages/flutter_litert
